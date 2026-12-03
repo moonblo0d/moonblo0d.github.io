@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ілля Мірошников — Frontend, Python, AI-відео</title>
+<meta name="description" content="Портфоліо Іллі Мірошникова: фронтенд, Python і Telegram-боти, AI-відео та монтаж. Студент ФІТ КНУ, Київ.">
+<meta property="og:title" content="Ілля Мірошников — портфоліо">
+<meta property="og:description" content="Frontend · Python / Telegram-боти · AI-відео та монтаж">
+<meta property="og:image" content="https://moonblo0d.github.io/img/signal.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1ec; --ink:#121212; --muted:#5d5b56; --line:#d9d5cc; --card:#fbfaf7;
+  --accent:#ff4a1c; --accent-ink:#fff;
+  --r:18px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.02em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Unbounded,sans-serif;font-weight:700;text-decoration:none;font-size:18px}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{text-decoration:none;font-weight:500;font-size:15px;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding:96px 0 72px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.dot{width:8px;height:8px;border-radius:50%;background:#1fb35a;box-shadow:0 0 0 4px #1fb35a22;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #1fb35a00}}
+h1{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(40px,7.4vw,92px);line-height:1.02;letter-spacing:-.03em;margin:28px 0 28px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:720px}
+.lead b{color:var(--ink);font-weight:600}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:72px}
+.role{background:var(--card);padding:26px 26px 28px}
+.role .n{color:var(--accent)}
+.role h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:20px;margin:12px 0 8px}
+.role p{color:var(--muted);font-size:15px}
+
+/* sections */
+section{padding:80px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px;border-bottom:1px solid var(--line);padding-bottom:18px}
+h2{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;line-height:1.1}
+.sec-head .mono{color:var(--muted)}
+
+/* video */
+.feature{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start}
+.player{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000;cursor:pointer}
+.player img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .3s}
+.player:hover img{transform:scale(1.03);opacity:.85}
+.player .play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 10px 40px #0006;transition:transform .2s}
+.player:hover .play{transform:scale(1.08)}
+.player .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.feature h3{font-family:Unbounded,sans-serif;font-size:26px;font-weight:700;margin:6px 0 14px}
+.feature p{color:var(--muted)}
+.list{list-style:none;margin:20px 0 26px;border-top:1px solid var(--line)}
+.list li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:12px}
+.list li::before{content:"→";color:var(--accent);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px #0004}
+.card .shot{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#ddd}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.card:hover .shot img{transform:scale(1.04)}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:21px}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.card .row{display:flex;gap:18px;font-weight:600;font-size:15px}
+.card .row a{text-decoration:none;border-bottom:1.5px solid var(--accent)}
+.card .row a:hover{color:var(--accent)}
+.card.code .shot{display:grid;place-items:center;background:#141414;color:#e8e6e1;padding:28px}
+.term{width:100%;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.75}
+.term .c{color:#7d7a73}.term .g{color:#5ee08b}.term .o{color:#ff8a5c}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.skills h4{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.skills ul{list-style:none}
+.skills li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p{color:var(--muted);margin-bottom:16px}
+.about p b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;align-self:start}
+.fact{background:var(--card);padding:22px}
+.fact strong{display:block;font-family:Unbounded,sans-serif;font-size:24px}
+.fact span{color:var(--muted);font-size:14px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:28px;padding:72px 56px;margin:40px 0 80px;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:var(--accent);filter:blur(10px);opacity:.9}
+.contact > *{position:relative;z-index:1}
+.contact h2{font-size:clamp(32px,5vw,60px);max-width:760px}
+.contact p{color:#bdbab3;margin:18px 0 32px;max-width:560px}
+.contact .btn{background:#fff;color:var(--ink)}
+.contact .btn:hover{background:var(--accent);color:#fff}
+.contact .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+footer{padding:0 0 40px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .roles,.feature,.grid,.about{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .contact{padding:48px 28px}
+  .hero{padding:64px 0 48px}
+  .wrap{padding:0 20px}
+  h1{font-size:clamp(32px,10vw,56px)}
+  .status{font-size:11px;white-space:normal}
+  .sec-head{flex-direction:column;align-items:start}
+  nav .btn{padding:9px 16px}
+}
+html,body{overflow-x:hidden}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">ilya<span>.</span>m</a>
+    <ul>
+      <li><a href="#video">AI-відео</a></li>
+      <li><a href="#work">Проєкти</a></li>
+      <li><a href="#skills">Навички</a></li>
+      <li><a href="#about">Про мене</a></li>
+    </ul>
+    <a class="btn" href="https://t.me/ilyamirosh" target="_blank" rel="noopener">Написати</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="status mono"><i class="dot"></i>Відкритий до part-time / проєктів · будні з 16:00</div>
+    <h1>Ілля Мірошников.<br>Роблю <em>сайти</em>, боти<br>і AI-відео.</h1>
+    <p class="lead">Студент 2 курсу <b>ФІТ КНУ ім. Шевченка</b>, викладач програмування в <b>Robocode</b>. Верстаю адаптивні сайти на HTML/CSS/JS, пишу Telegram-ботів на Python і створюю відео в Kling AI та Vegas Pro.</p>
+    <div class="actions">
+      <a class="btn" href="#work">Дивитися роботи ↓</a>
+      <a class="btn ghost" href="https://t.me/ilyamirosh" target="_blank" rel="noopener">Telegram @ilyamirosh</a>
+    </div>
+
+    <div class="roles reveal">
+      <div class="role"><span class="mono n">01 / Frontend</span><h3>Сайти й лендинги</h3><p>Адаптивна верстка, анімації, three.js, інтеграції з формами та Telegram.</p></div>
+      <div class="role"><span class="mono n">02 / Python</span><h3>Боти й автоматизації</h3><p>aiogram, парсери, Django, SQLite, AI-дайджести та сповіщення.</p></div>
+      <div class="role"><span class="mono n">03 / Video</span><h3>AI-відео й монтаж</h3><p>Kling AI, Vegas Pro, DaVinci Resolve, CapCut: від розкадровки до рендеру.</p></div>
+    </div>
+  </div>
+</header>
+
+<section id="video">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>AI-короткометражка</h2><span class="mono">Kling 4.0 · Vegas Pro · 2026</span></div>
+    <div class="feature reveal">
+      <div class="player" id="player" role="button" tabindex="0" aria-label="Відтворити відео СИГНАЛ">
+        <img src="img/signal.jpg" alt="Кадр з AI-короткометражки СИГНАЛ" loading="lazy">
+        <span class="play"></span>
+      </div>
+      <div>
+        <span class="mono" style="color:var(--accent)">SCI-FI · 30 c · 1080p</span>
+        <h3>«СИГНАЛ»</h3>
+        <p>Коротка сюжетна сцена, зроблена повністю з AI-генерації: один персонаж у шести кадрах зі збереженою зовнішністю та локацією.</p>
+        <ul class="list">
+          <li>Character sheet і референси локації для консистентності</li>
+          <li>Kling Image 4.0 → Kling 4.0 image-to-video</li>
+          <li>Діалог з голосом і ліпсинком</li>
+          <li>Монтаж, звук і колір у Vegas Pro</li>
+        </ul>
+        <div class="links">
+          <a class="btn" href="https://youtu.be/EHOxvBUzjlE" target="_blank" rel="noopener">YouTube</a>
+          <a class="btn ghost" href="https://drive.google.com/drive/folders/1t5NlYbOYdOUeIhF3rfH0uqQvkrw4tfRp?usp=sharing" target="_blank" rel="noopener">Розбір виробництва (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Проєкти</h2><span class="mono">код на github.com/moonblo0d</span></div>
+    <div class="grid">
+      <article class="card reveal">
+        <a class="shot" href="https://moonblo0d.github.io/nova-ai-landing/" target="_blank" rel="noopener"><img src="img/nova-ai-landing.jpg" alt="3D-лендинг NOVA" loading="lazy"></a>
+        <div class="body">
+          <h3>NOVA: 3D-лендинг AI-асистента</h3>
+          <p>Сцена на three.js з власним GLSL-шейдером, що реагує на скрол. Анімації, адаптив, секції цін і FAQ.</p>
+          <div class="tags"><span class="tag">three.js</span><span class="tag">GLSL</span><span class="tag">JS</span><span class="tag">CSS</span></div>
+          <div class="row"><a href="https://moonblo0d.github.io/nova-ai-landing/" target="_blank" rel="noopener">Демо ↗</a><a href="https://github.com/moonblo0d/nova-ai-landing" target="_blank" rel="noopener">Код</a></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <a class="shot" href="https://moonblo0d.github.io/roast-coffee-shop/" target="_blank" rel="noopener"><img src="img/roast-coffee-shop.jpg" alt="Інтернет-магазин кави ROAST" loading="lazy"></a>
+        <div class="body">
+          <h3>ROAST: інтернет-магазин кави</h3>
+          <p>Каталог з пошуком і сортуванням, кошик, оформлення з Новою Поштою, замовлення в Telegram, адмінка з виручкою.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Telegram API</span></div>
+          <div class="row"><a href="https://moonblo0d.github.io/roast-coffee-shop/" target="_blank" rel="noopener">Демо ↗</a><a href="https://github.com/moonblo0d/roast-coffee-shop" target="_blank" rel="noopener">Код</a></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <a class="shot" href="https://moonblo0d.github.io/barber-mini-crm/" target="_blank" rel="noopener"><img src="img/barber-mini-crm.jpg" alt="Mini CRM для барбершопу" loading="lazy"></a>
+        <div class="body">
+          <h3>Mini CRM для барбершопу</h3>
+          <p>Лендинг із формою запису, Telegram-бот на aiogram, база SQLite і веб-панель заявок для адміністратора.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">aiogram</span><span class="tag">SQLite</span><span class="tag">HTML/CSS</span></div>
+          <div class="row"><a href="https://moonblo0d.github.io/barber-mini-crm/" target="_blank" rel="noopener">Демо ↗</a><a href="https://github.com/moonblo0d/barber-mini-crm" target="_blank" rel="noopener">Код</a></div>
+        </div>
+      </article>
+      <article class="card code reveal">
+        <a class="shot" href="https://github.com/moonblo0d/jobradar" target="_blank" rel="noopener">
+          <div class="term">
+            <div><span class="c">$</span> python -m jobradar scan</div>
+            <div><span class="g">✓</span> djinni.co ......... 48 вакансій</div>
+            <div><span class="g">✓</span> telegram ......... 31 вакансія</div>
+            <div><span class="o">★ 92</span> Junior Python Developer</div>
+            <div><span class="o">★ 87</span> Telegram Bot Developer</div>
+            <div><span class="c"># → сповіщення надіслано в Telegram</span></div>
+          </div>
+        </a>
+        <div class="body">
+          <h3>JobRadar: парсер вакансій</h3>
+          <p>Збирає вакансії з Djinni й Telegram-каналів, оцінює релевантність 0–100, показує їх у Django-дашборді й шле сповіщення. 19 тестів.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">requests</span><span class="tag">BeautifulSoup</span><span class="tag">Django</span></div>
+          <div class="row"><a href="https://github.com/moonblo0d/jobradar" target="_blank" rel="noopener">Код ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Навички</h2><span class="mono">стек</span></div>
+    <div class="skills reveal">
+      <div><h4>Frontend</h4><ul><li>HTML5, CSS3, адаптив</li><li>JavaScript (ES6+)</li><li>three.js, анімації</li><li>Figma → верстка</li><li>Git, GitHub Pages</li></ul></div>
+      <div><h4>Python</h4><ul><li>aiogram, Telegram API</li><li>requests, BeautifulSoup</li><li>Django, SQLite</li><li>pytest</li><li>AI API та автоматизації</li></ul></div>
+      <div><h4>Відео</h4><ul><li>Kling AI (image / video)</li><li>Vegas Pro</li><li>DaVinci Resolve</li><li>CapCut, Reels/Shorts</li><li>Субтитри, звук, колір</li></ul></div>
+      <div><h4>Інше</h4><ul><li>Промпт-інжиніринг</li><li>SMM і контент-план</li><li>Фото та ретуш</li><li>Українська: вільно</li><li>English: intermediate</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Про мене</h2><span class="mono">Київ · віддалено</span></div>
+    <div class="about reveal">
+      <div>
+        <p>Мені 18, я навчаюся на <b>факультеті інформаційних технологій КНУ</b>. З березня 2026 викладаю програмування дітям і підліткам у <b>Robocode</b> і вже отримав старшу категорію викладача.</p>
+        <p>Люблю доводити речі до результату: від ідеї й розкадровки до задеплоєного сайту чи зрендереного ролика. Щодня працюю з AI-інструментами й швидко освоюю нові.</p>
+        <p>Шукаю <b>віддалену part-time або проєктну роботу</b>: будні з 16:00, вечори та ночі. Тримаю дедлайни й радо виконаю тестове.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>2 курс</strong><span>ФІТ КНУ ім. Шевченка</span></div>
+        <div class="fact"><strong>Senior</strong><span>категорія викладача Robocode</span></div>
+        <div class="fact"><strong>5</strong><span>публічних проєктів на GitHub</span></div>
+        <div class="fact"><strong>16:00+</strong><span>доступний у будні, віддалено</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="contact reveal">
+    <h2>Є задача? Давайте обговоримо.</h2>
+    <p>Найшвидше відповідаю в Telegram. Готовий до тестового завдання й короткого дзвінка.</p>
+    <div class="links">
+      <a class="btn" href="https://t.me/ilyamirosh" target="_blank" rel="noopener">Telegram @ilyamirosh</a>
+      <a class="btn ghost" href="https://github.com/moonblo0d" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.work.ua/resumes/21087943/" target="_blank" rel="noopener">Резюме</a>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap mono"><span>© 2026 Ілля Мірошников</span><span>Зроблено вручну · HTML/CSS/JS</span></div></footer>
+
+<script>
+const p=document.getElementById('player');
+function play(){p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/EHOxvBUzjlE?autoplay=1&rel=0" title="СИГНАЛ" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';p.style.cursor='default';p.onclick=null}
+p.onclick=play;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
