@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Розбери робота — А ти зможеш?</title>
+<meta name="description" content="Полагодь робота за кілька хвилин: склади програму з блоків. Складне — розбирається.">
+<meta property="og:title" content="Розбери робота — А ти зможеш? 🤖">
+<meta property="og:description" content="5 рівнів, кілька хвилин. Склади програму для робота і кинь виклик другу.">
+<meta name="theme-color" content="#0d1430">
+<style>
+:root{--bg:#0d1430;--panel:#162047;--tile:#22306a;--acc:#ffd23f;--acc2:#4de2c5;--txt:#eef2ff;--mut:#9aa6d6;--bad:#ff5d73}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:480px;margin:0 auto;padding:14px 14px 28px;min-height:100vh}
+.screen{display:none}.screen.active{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+h1{font-size:36px;margin:8px 0 6px;line-height:1.1}
+h2{margin:8px 0}
+p{line-height:1.45}
+.tag{color:var(--acc2);font-weight:800;letter-spacing:.6px;text-transform:uppercase;font-size:12px;margin-top:10px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-size:18px;font-weight:800;background:var(--acc);color:#1a1300;cursor:pointer;margin-top:12px;box-shadow:0 4px 0 #b8901a;font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8901a}
+.btn.sec{background:var(--panel);color:var(--txt);box-shadow:0 4px 0 #070b1e}
+.btn:disabled{opacity:.45}
+.hero{font-size:54px;text-align:center;margin:26px 0;letter-spacing:6px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700;margin-bottom:10px}
+.pill{background:var(--panel);padding:6px 11px;border-radius:999px;font-size:13px;white-space:nowrap}
+.boardwrap{background:var(--panel);padding:6px;border-radius:18px}
+.grid{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr);gap:4px;aspect-ratio:1}
+.cell{background:var(--tile);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:min(7vw,30px)}
+.cell.wall{background:repeating-linear-gradient(45deg,#0a0f24 0 6px,#121a3d 6px 12px);box-shadow:inset 0 0 0 2px #2b3a7a}
+.bat{display:inline-block;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+#robot{position:absolute;width:calc((100% - 20px)/6);height:calc((100% - 20px)/6);display:flex;align-items:center;justify-content:center;font-size:min(8vw,34px);transition:left .27s ease,top .27s ease;z-index:2}
+#robot.noanim,#robot.noanim .arrow{transition:none}
+#robot .arrow{position:absolute;inset:0;transition:transform .25s}
+#robot .arrow::before{content:'';position:absolute;left:50%;top:-5px;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:10px solid var(--acc)}
+#robot.crash{animation:shake .4s}
+#robot.happy span{animation:jump .5s 3}
+@keyframes shake{25%{translate:-5px 0}75%{translate:5px 0}}
+@keyframes jump{50%{transform:translateY(-10px) scale(1.15)}}
+#robot.neon span{filter:drop-shadow(0 0 5px #4de2c5) drop-shadow(0 0 10px #ff4fd8)}
+#status{min-height:38px;font-size:14px;color:var(--mut);margin-top:10px;text-align:center;line-height:1.35}
+#status.bad{color:var(--bad);font-weight:700}
+.label{font-size:13px;color:var(--mut);margin:10px 0 6px;font-weight:700;display:flex;justify-content:space-between}
+#prog{min-height:62px;background:var(--panel);border-radius:14px;padding:9px;display:flex;flex-wrap:wrap;gap:8px;border:2px dashed #2f3f85;align-content:flex-start}
+.chip{position:relative;background:#2c3c85;border-radius:10px;padding:8px 10px;font-size:20px;font-weight:800;min-width:46px;text-align:center;user-select:none;cursor:pointer}
+.chip.active{background:var(--acc);color:#1a1300}
+.chip .n{font-size:14px;margin-left:2px;color:var(--acc)}
+.chip.active .n{color:#1a1300}
+.chip .x{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px;line-height:20px}
+.empty{color:var(--mut);font-size:14px;padding:10px}
+#palette{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pb{background:#22306a;border:0;color:var(--txt);border-radius:14px;padding:10px 2px;font-size:24px;font-weight:800;box-shadow:0 3px 0 #070b1e;cursor:pointer;font-family:inherit}
+.pb:active{transform:translateY(2px);box-shadow:none}
+.pb small{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:2px}
+.pb.new{outline:2px solid var(--acc2)}
+.row{display:grid;grid-template-columns:2.2fr 1fr 1fr;gap:8px}
+.modal{position:fixed;inset:0;background:rgba(5,8,20,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal.on{display:flex}
+.box{background:var(--panel);border-radius:22px;padding:22px;max-width:420px;width:100%;text-align:center;animation:pop .3s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.stars{font-size:42px;letter-spacing:4px}
+.res{text-align:left;display:inline-block;font-size:15px;line-height:1.7}
+.card{background:linear-gradient(135deg,#ffcf3f,#ff8a3d 55%,#ff4f8b);border-radius:18px;padding:18px;color:#1a1300;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.35);margin-top:10px}
+.item{display:flex;gap:12px;align-items:center;background:var(--panel);border-radius:16px;padding:12px;margin-top:10px}
+.item .ic{font-size:30px}
+.item .d{font-size:13px;color:var(--mut)}
+.item .bt{margin-left:auto;border:0;border-radius:12px;padding:10px 12px;font-weight:800;background:var(--acc2);color:#05221c;white-space:nowrap;cursor:pointer;font-family:inherit}
+.item .bt[disabled]{background:#3a467d;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;transition:.3s;z-index:20;pointer-events:none;width:max-content;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.foot{font-size:11px;color:#6170a8;text-align:center;margin-top:22px}
+.challenge{background:linear-gradient(135deg,#4de2c5,#3a8bff);color:#04121f;border-radius:16px;padding:14px;font-weight:700;margin:14px 0}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="intro" class="screen active">
+  <div class="tag">ROBOCODE × Картка Юніора</div>
+  <h1>Розбери<br>робота 🤖</h1>
+  <p style="color:var(--mut)">Робот зламався і не може дістатися до батарейки. Склади для нього програму з блоків: 5 рівнів, кілька хвилин. Складне — розбирається!</p>
+  <div id="chal" class="challenge" hidden></div>
+  <div class="hero">🤖 ➜ 🔋</div>
+  <button class="btn" onclick="startGame()">Грати</button>
+  <div class="foot">Концепт-прототип · ідея та розробка: Ілля Мірошников</div>
+</section>
+
+<section id="game" class="screen">
+  <div class="hud">
+    <span class="pill" id="lvlName"></span>
+    <span class="pill">⏱ <span id="time">0:00</span></span>
+    <span class="pill">💳 <span id="bal">0</span> ₴</span>
+  </div>
+  <div class="boardwrap"><div class="grid" id="board"></div></div>
+  <div id="status"></div>
+  <div class="label"><span>Програма</span><span id="cnt"></span></div>
+  <div id="prog"></div>
+  <div class="label"><span id="palLabel">Блоки</span></div>
+  <div id="palette"></div>
+  <div class="row">
+    <button class="btn" id="runBtn" onclick="run()">▶ Старт</button>
+    <button class="btn sec" onclick="undo()" aria-label="Видалити останній">⌫</button>
+    <button class="btn sec" onclick="clearProg()" aria-label="Очистити">🗑</button>
+  </div>
+</section>
+
+<section id="shop" class="screen">
+  <div class="tag">Магазин деталей</div>
+  <h1 style="font-size:28px">Апгрейд робота</h1>
+  <div class="card">
+    <div style="font-weight:900;font-size:18px">Картка Юніора</div>
+    <div><div style="font-size:12px;opacity:.7">Баланс</div><div style="font-size:36px;font-weight:900"><span id="bal2"></span> ₴</div></div>
+    <div style="display:flex;justify-content:space-between;font-weight:800"><span>•••• 2026</span><span>JUNIOR</span></div>
+  </div>
+  <p style="color:var(--mut);font-size:14px">За кожну зірку ти отримуєш гроші на картку. На все не вистачить — обирай з розумом! Деталі допомагають пройти рівні коротшою програмою.</p>
+  <div id="items"></div>
+  <button class="btn" onclick="nextFromShop()">Далі →</button>
+</section>
+
+<section id="final" class="screen">
+  <div class="tag">Робот полагоджений!</div>
+  <h1 id="ftitle"></h1>
+  <div class="box" style="margin-top:12px">
+    <div class="stars" id="fstars"></div>
+    <div id="fsum" style="font-size:16px;margin-top:6px"></div>
+  </div>
+  <button class="btn" onclick="share()">📤 Кинути виклик другу</button>
+  <button class="btn sec" onclick="copyLink()">🔗 Скопіювати посилання</button>
+  <button class="btn sec" onclick="saveCard()">🖼 Картка для сторіз</button>
+  <div class="item" style="margin-top:18px"><div class="ic">💳</div><div class="d"><b style="color:var(--txt)">Для батьків:</b> у грі дитина керувала віртуальним бюджетом на Картці Юніора — планувала покупки і вирішувала, на що накопичити. Справжня картка вчить того ж.</div></div>
+  <button class="btn sec" onclick="location.href=location.pathname">↺ Грати ще раз</button>
+  <div class="foot">Концепт-прототип · ідея та розробка: Ілля Мірошников</div>
+</section>
+
+</div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const LEVELS=[
+ {name:'Перший крок',map:['......','......','R...B.','......','......','......'],dir:1,par:4,time:30,
+  hint:'Додай блоки «Вперед» і натисни «Старт». Робот виконає їх по черзі.'},
+ {name:'Поворот',map:['......','...B..','......','R.....','......','......'],dir:1,par:6,time:45,
+  hint:'Повороти — відносно робота: «Ліворуч» — це його ліва рука. Стрілка показує, куди він дивиться.'},
+ {name:'Довга дорога',map:['.....B','......','......','......','......','R.....'],dir:0,par:3,time:40,
+  hint:'11 блоків — задовго! Чи можна коротше? Деталі з магазину допоможуть.'},
+ {name:'Лабіринт',map:['R.#...','..#.#.','..#.#.','....#B','###.#.','......'],dir:2,par:9,time:70,
+  hint:'Не врізайся в стіни. Склади маршрут подумки, а потім — у блоках.'},
+ {name:'Змійка',map:['R.....','#####.','......','.#####','......','#####B'],dir:1,par:11,time:80,
+  hint:'Фінальний рівень! Покажи, на що здатен.'}
+];
+const SHOP=[
+ {id:'rep',icon:'🔁',name:'Чип повторів',price:60,desc:'Торкнись блоку в програмі — він повториться ×2…×5. Менше блоків — більше зірок.'},
+ {id:'turbo',icon:'⏩',name:'Турбо-колеса',price:70,desc:'Новий блок «До стіни»: робот їде, доки не впреться в перешкоду.'},
+ {id:'paint',icon:'🎨',name:'Неонова фарба',price:30,desc:'Робот світиться. Користі нуль, зате красиво 😎'}
+];
+const ICON={F:'⬆',L:'↰',R:'↱',W:'⏩'};
+const DV=[[-1,0],[0,1],[1,0],[0,-1]];
+const MAXP=12, COIN=15;
+const $=s=>document.querySelector(s);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+let S;
+
+// challenge from a friend's link
+const Q=new URLSearchParams(location.search);
+const CH=(Q.has('s')&&Q.has('t'))?{s:Math.min(15,+Q.get('s')|0),t:+Q.get('t')|0}:null;
+if(CH){const c=$('#chal');c.hidden=false;c.innerHTML=`🔥 Тебе викликали на дуель!<br>Результат друга: <b>${fmt(CH.t)}</b> і <b>${CH.s}/15 ⭐</b>. Зможеш краще?`;}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));scrollTo(0,0);}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400);}
+function status(m,bad){const s=$('#status');s.textContent=m;s.classList.toggle('bad',!!bad);}
+function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on');}
+function closeModal(){$('#modal').classList.remove('on');}
+function updHud(){$('#bal').textContent=S.balance;$('#bal2').textContent=S.balance;}
+
+function startGame(){
+  S={lvl:0,best:LEVELS.map(()=>({stars:0,time:null})),balance:50,owned:{},prog:[],running:false,next:0};
+  startLevel(0);
+}
+function startLevel(i){
+  S.lvl=i;S.prog=[];S.running=false;show('game');
+  const L=LEVELS[i];$('#lvlName').textContent=`${i+1}/${LEVELS.length} · ${L.name}`;
+  buildBoard();renderProg();renderPalette();status(L.hint);updHud();
+  S.t0=Date.now();$('#time').textContent='0:00';clearInterval(S.timer);
+  S.timer=setInterval(()=>{$('#time').textContent=fmt(Math.floor((Date.now()-S.t0)/1000));},250);
+}
+function buildBoard(){
+  const L=LEVELS[S.lvl],b=$('#board');b.innerHTML='';
+  L.map.forEach((row,r)=>[...row].forEach((ch,c)=>{
+    const d=document.createElement('div');d.className='cell'+(ch==='#'?' wall':'');
+    if(ch==='B'){d.innerHTML='<span class="bat">🔋</span>';S.goal=[r,c];}
+    if(ch==='R')S.start=[r,c];
+    b.appendChild(d);
+  }));
+  const rb=document.createElement('div');rb.id='robot';if(S.owned.paint)rb.className='neon';
+  rb.innerHTML='<div class="arrow"></div><span>🤖</span>';b.appendChild(rb);
+  resetRobot();
+}
+function place(){
+  const rb=$('#robot');
+  rb.style.left=`calc(${S.pos[1]} * ((100% - 20px) / 6 + 4px))`;
+  rb.style.top=`calc(${S.pos[0]} * ((100% - 20px) / 6 + 4px))`;
+  rb.querySelector('.arrow').style.transform=`rotate(${S.rot}deg)`;
+}
+function resetRobot(){
+  S.pos=[...S.start];S.dir=LEVELS[S.lvl].dir;S.rot=S.dir*90;
+  const rb=$('#robot');rb.classList.add('noanim');rb.classList.remove('crash','happy');place();
+  void rb.offsetWidth;rb.classList.remove('noanim');
+}
+function renderPalette(){
+  const p=$('#palette');p.innerHTML='';
+  const blocks=[['F','Вперед'],['L','Ліворуч'],['R','Праворуч']];
+  if(S.owned.turbo)blocks.push(['W','До стіни']);
+  blocks.forEach(([t,name])=>{
+    const b=document.createElement('button');b.className='pb'+(t==='W'?' new':'');
+    b.innerHTML=`${ICON[t]}<small>${name}</small>`;b.onclick=()=>add(t);p.appendChild(b);
+  });
+  $('#palLabel').textContent=S.owned.rep?'Блоки · торкнись блоку в програмі, щоб повторити ×2…×5':'Блоки';
+}
+function renderProg(){
+  const p=$('#prog'),L=LEVELS[S.lvl];p.innerHTML='';
+  if(!S.prog.length)p.innerHTML='<div class="empty">Тут з’явиться програма — додавай блоки знизу 👇</div>';
+  S.prog.forEach((b,i)=>{
+    const c=document.createElement('div');c.className='chip';
+    c.innerHTML=`${ICON[b.t]}${b.n>1?`<span class="n">×${b.n}</span>`:''}<span class="x">✕</span>`;
+    c.onclick=()=>tapChip(i);
+    c.querySelector('.x').onclick=e=>{e.stopPropagation();if(S.running)return;S.prog.splice(i,1);renderProg();};
+    p.appendChild(c);
+  });
+  const n=S.prog.length;
+  $('#cnt').innerHTML=`Блоків: ${n} · ціль ≤ ${L.par} ${n&&n<=L.par?'⭐':''}`;
+}
+function add(t){
+  if(S.running)return;
+  if(S.prog.length>=MAXP){toast(`Максимум ${MAXP} блоків — спробуй коротше рішення`);return;}
+  S.prog.push({t,n:1});renderProg();
+}
+function tapChip(i){
+  if(S.running)return;const b=S.prog[i];
+  if(b.t==='W')return;
+  if(S.owned.rep){b.n=b.n%5+1;renderProg();}
+  else if(S.lvl>=2)toast('Повтори ×2…×5 відкриває «Чип повторів» у магазині 🔁');
+}
+function undo(){if(S.running)return;S.prog.pop();renderProg();}
+function clearProg(){if(S.running)return;S.prog=[];renderProg();}
+function highlight(i){document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('active',k===i));}
+function free(r,c){const m=LEVELS[S.lvl].map;return r>=0&&c>=0&&r<m.length&&c<m[0].length&&m[r][c]!=='#';}
+function atGoal(){return S.pos[0]===S.goal[0]&&S.pos[1]===S.goal[1];}
+function setRunning(v){S.running=v;$('#runBtn').disabled=v;}
+
+async function run(){
+  if(S.running)return;
+  if(!S.prog.length){toast('Спершу додай блоки 👇');return;}
+  setRunning(true);resetRobot();status('Робот виконує програму…');await sleep(200);
+  for(let i=0;i<S.prog.length;i++){
+    const b=S.prog[i];highlight(i);
+    const reps=b.t==='W'?1:b.n;
+    for(let k=0;k<reps;k++){
+      if(b.t==='L'||b.t==='R'){
+        const d=b.t==='L'?-1:1;S.dir=(S.dir+d+4)%4;S.rot+=d*90;place();await sleep(280);
+      }else if(b.t==='F'){
+        const [dr,dc]=DV[S.dir],nr=S.pos[0]+dr,nc=S.pos[1]+dc;
+        if(!free(nr,nc)){return crash();}
+        S.pos=[nr,nc];place();await sleep(300);
+        if(atGoal())return win();
+      }else if(b.t==='W'){
+        for(;;){
+          const [dr,dc]=DV[S.dir],nr=S.pos[0]+dr,nc=S.pos[1]+dc;
+          if(!free(nr,nc))break;
+          S.pos=[nr,nc];place();await sleep(180);
+          if(atGoal())return win();
+        }
+      }
+    }
+  }
+  highlight(-1);setRunning(false);
+  status('Програма закінчилась, а до батарейки ще не дійшли. Додай кроків і спробуй знову!',true);
+}
+function crash(){
+  $('#robot').classList.add('crash');setRunning(false);
+  status('Бам! Робот врізався. Знайди блок, де помилка (він підсвічений), і натисни «Старт» ще раз.',true);
+}
+function win(){
+  setRunning(false);clearInterval(S.timer);highlight(-1);
+  const L=LEVELS[S.lvl],t=Math.max(1,Math.round((Date.now()-S.t0)/1000)),n=S.prog.length;
+  const okP=n<=L.par,okT=t<=L.time,st=1+okP+okT,b=S.best[S.lvl];
+  let earned=0;
+  if(st>b.stars){earned=(st-b.stars)*COIN;b.stars=st;S.balance+=earned;}
+  if(b.time===null||t<b.time)b.time=t;
+  updHud();$('#robot').classList.add('happy');status('Найс! 🔋 Робот заряджений');
+  const last=S.lvl===LEVELS.length-1;
+  setTimeout(()=>openModal(`
+    <div class="stars">${'⭐'.repeat(st)}${'<span style="opacity:.25">⭐</span>'.repeat(3-st)}</div>
+    <h2>Найс, ти розібрався!</h2>
+    <div class="res">✅ Робот дістався батарейки<br>${okP?'✅':'❌'} Програма: ${n} бл. (ціль ≤ ${L.par})<br>${okT?'✅':'❌'} Час: ${fmt(t)} (ціль ≤ ${fmt(L.time)})</div>
+    ${earned?`<p style="color:var(--acc2);font-weight:800;margin-bottom:0">+${earned} ₴ на Картку Юніора 💳</p>`:''}
+    <button class="btn" onclick="afterLevel()">${last?'Фініш 🏁':'Далі →'}</button>
+    ${st<3?'<button class="btn sec" onclick="closeModal();startLevel(S.lvl)">Ще раз — на 3 ⭐</button>':''}
+  `),700);
+}
+function afterLevel(){
+  closeModal();const nx=S.lvl+1;
+  if(nx>=LEVELS.length)return finish();
+  if(nx>=2){S.next=nx;openShop();}else startLevel(nx);
+}
+function openShop(){renderItems();updHud();show('shop');}
+function renderItems(){
+  const w=$('#items');w.innerHTML='';
+  SHOP.forEach(it=>{
+    const own=S.owned[it.id];
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML=`<div class="ic">${it.icon}</div><div><b>${it.name}</b><div class="d">${it.desc}</div></div>
+      <button class="bt" ${own?'disabled':''}>${own?'Куплено ✓':it.price+' ₴'}</button>`;
+    d.querySelector('.bt').onclick=()=>buy(it);
+    w.appendChild(d);
+  });
+}
+function buy(it){
+  if(S.owned[it.id])return;
+  if(S.balance<it.price){toast(`Не вистачає ${it.price-S.balance} ₴ — збери більше зірок або обери інше`);return;}
+  S.balance-=it.price;S.owned[it.id]=true;updHud();renderItems();
+  toast(`Оплачено Карткою Юніора ✓ −${it.price} ₴`);
+}
+function nextFromShop(){startLevel(S.next);}
+function finish(){
+  S.totalStars=S.best.reduce((a,b)=>a+b.stars,0);
+  S.totalTime=S.best.reduce((a,b)=>a+(b.time||0),0);
+  S.title=S.totalStars>=14?'Майстер алгоритмів 🏆':S.totalStars>=10?'Головний механік 🔧':'Інженер-початківець 🛠';
+  $('#ftitle').textContent=S.title;
+  $('#fstars').textContent=`⭐ ${S.totalStars} / 15`;
+  let extra='';
+  if(CH){const better=S.totalStars>CH.s||(S.totalStars===CH.s&&S.totalTime<CH.t);
+    extra=`<br><b style="color:${better?'var(--acc2)':'var(--acc)'}">${better?'Ти переміг друга! 🏆':'Друг поки попереду — спробуй ще раз!'}</b>`;}
+  $('#fsum').innerHTML=`Загальний час: <b>${fmt(S.totalTime)}</b><br>Залишок на Картці Юніора: <b>${S.balance} ₴</b>${extra}`;
+  show('final');
+}
+function shareUrl(){return location.origin+location.pathname+`?s=${S.totalStars}&t=${S.totalTime}`;}
+function shareText(){return `Мій результат у «Розбери робота»: ${fmt(S.totalTime)} і ${S.totalStars}/15 ⭐ А ти зможеш? 🤖`;}
+function cardBlob(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,1080,1920);gr.addColorStop(0,'#0d1430');gr.addColorStop(1,'#2a1a5e');
+  g.fillStyle=gr;g.fillRect(0,0,1080,1920);g.textAlign='center';
+  const F=(w,s)=>`${w} ${s}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;
+  g.fillStyle='#4de2c5';g.font=F(800,50);g.fillText('РОЗБЕРИ РОБОТА',540,260);
+  g.font='280px serif';g.fillText('🤖',540,660);
+  g.fillStyle='#fff';g.font=F(800,76);g.fillText('Робот полагоджений за',540,880);
+  g.fillStyle='#ffd23f';g.font=F(900,170);g.fillText(fmt(S.totalTime),540,1080);
+  g.fillStyle='#fff';g.font=F(800,96);g.fillText('⭐ '+S.totalStars+' / 15',540,1240);
+  g.fillStyle='#9aa6d6';g.font=F(700,58);g.fillText(S.title,540,1350);
+  g.fillStyle='#ffd23f';g.font=F(900,116);g.fillText('А ти зможеш?',540,1600);
+  g.fillStyle='#9aa6d6';g.font=F(500,40);g.fillText((location.host+location.pathname).replace(/\/$/,''),540,1790);
+  return new Promise(r=>c.toBlob(r,'image/png'));
+}
+async function share(){
+  const txt=shareText(),url=shareUrl();
+  try{
+    const blob=await cardBlob(),file=new File([blob],'rozberi-robota.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt+' '+url});return;}
+    if(navigator.share){await navigator.share({text:txt,url});return;}
+  }catch(e){if(e&&e.name==='AbortError')return;}
+  copyLink();
+}
+function copyLink(){
+  const s=shareText()+' '+shareUrl();
+  (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>toast('Скопійовано — надішли другу!'),()=>prompt('Скопіюй і надішли другу:',s));
+}
+async function saveCard(){
+  const blob=await cardBlob(),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='rozberi-robota.png';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Картку збережено — додай у сторіз!');
+}
+</script>
+</body>
+</html>
